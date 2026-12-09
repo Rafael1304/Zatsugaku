@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buildIndex, editDistance, matchAnswer, normalize } from '../worker/lib/match'
 import { BANK } from '../worker/data'
-import { dayInfo, pickDaily } from '../worker/lib/daily'
+import { dayInfo, pickDaily, pickDailyBalanced, DAILY_QUOTAS } from '../worker/lib/daily'
 
 const idx = buildIndex({
   id: 't',
@@ -57,6 +57,22 @@ describe('matchAnswer', () => {
     expect(matchAnswer(idx, 'Goku')).toBeNull()
     expect(matchAnswer(idx, '   ')).toBeNull()
     expect(matchAnswer(idx, 'x'.repeat(200))).toBeNull()
+  })
+})
+
+describe('balanced daily selection', () => {
+  it('mixes the kinds every day and never repeats a prompt in a day', () => {
+    for (let day = 1; day <= 60; day++) {
+      const picks = pickDailyBalanced(BANK, day)
+      expect(picks).toHaveLength(7)
+      expect(new Set(picks.map((p) => p.id)).size).toBe(7)
+      for (const k of ['trivia', 'themed', 'character'] as const) {
+        expect(picks.filter((p) => p.kind === k)).toHaveLength(DAILY_QUOTAS[k])
+      }
+    }
+  })
+  it('is deterministic', () => {
+    expect(pickDailyBalanced(BANK, 9).map((p) => p.id)).toEqual(pickDailyBalanced(BANK, 9).map((p) => p.id))
   })
 })
 

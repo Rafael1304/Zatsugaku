@@ -1,16 +1,22 @@
-import type { Theme } from '../lib/types'
+import type { Brightness, Theme } from '../lib/types'
 
 interface Props {
   theme: Theme
   muted: boolean
   onTheme: (t: Theme) => void
   onMuted: (m: boolean) => void
+  brightness: Brightness
+  onBrightness: (b: Brightness) => void
   /** When set, a Home button is shown on the left. */
   onHome?: () => void
 }
 
 // Hero / Villain / Ink (black & white) switcher + mute toggle, shown on every screen.
-export default function Controls({ theme, muted, onTheme, onMuted, onHome }: Props) {
+const NEXT: Record<Brightness, Brightness> = { dim: 'normal', normal: 'bright', bright: 'dim' }
+const GLYPH: Record<Brightness, string> = { dim: '🌙', normal: '☀️', bright: '🔆' }
+const LABEL: Record<Brightness, string> = { dim: 'Dim', normal: 'Normal', bright: 'Bright' }
+
+export default function Controls({ theme, muted, onTheme, onMuted, brightness, onBrightness, onHome }: Props) {
   return (
     <div className="controls">
       {onHome && (
@@ -44,6 +50,16 @@ export default function Controls({ theme, muted, onTheme, onMuted, onHome }: Pro
           Ink
         </button>
       </div>
+      <button
+        type="button"
+        className="icon-btn"
+        aria-label={`Brightness: ${LABEL[brightness]}. Tap to change`}
+        title={`Brightness: ${LABEL[brightness]}`}
+        data-testid="brightness"
+        onClick={() => onBrightness(NEXT[brightness])}
+      >
+        {GLYPH[brightness]}
+      </button>
       <button
         type="button"
         className="icon-btn"

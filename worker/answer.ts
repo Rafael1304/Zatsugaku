@@ -1,5 +1,5 @@
 import { BANK } from './data'
-import { dayInfo, pickDaily } from './lib/daily'
+import { dayInfo, pickDailyBalanced } from './lib/daily'
 import { buildIndex, matchAnswer, type PromptIndex } from './lib/match'
 import { TIER_POINTS, type AnswerResponse } from '../src/shared/tiers'
 
@@ -22,7 +22,7 @@ export async function handleAnswer(request: Request): Promise<Response> {
   if (!promptId || answer.length > 80) return bad(400, 'Bad request')
 
   // Only today's prompts can be checked, so the bank can't be probed wholesale.
-  const today = pickDaily(BANK, dayInfo().day)
+  const today = pickDailyBalanced(BANK, dayInfo().day)
   const prompt = today.find((p) => p.id === promptId)
   if (!prompt) return bad(400, 'Not a prompt for today')
 

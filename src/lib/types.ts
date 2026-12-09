@@ -13,3 +13,4 @@ export interface RoundResult {
 }
 
 export type Theme = 'hero' | 'villain' | 'ink'
+export type Brightness = 'dim' | 'normal' | 'bright'

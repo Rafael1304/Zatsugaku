@@ -18,6 +18,8 @@
       try {
         var t = localStorage.getItem('zatsugaku:theme')
         if (t === 'villain' || t === 'hero' || t === 'ink') document.documentElement.dataset.theme = t
+        var b = localStorage.getItem('zatsugaku:brightness')
+        if (b === 'dim' || b === 'bright') document.documentElement.dataset.brightness = b
       } catch (e) {}
     </script>
   </head>

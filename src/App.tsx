@@ -5,8 +5,8 @@ import Landing from './components/Landing'
 import Results from './components/Results'
 import { fetchDaily } from './lib/api'
 import { sfx, setMuted as setSfxMuted, setSfxTheme } from './lib/sfx'
-import { bumpStreak, loadGame, loadMuted, loadStreak, loadTheme, saveGame, saveMuted, saveTheme } from './lib/storage'
-import type { RoundResult, Theme } from './lib/types'
+import { bumpStreak, loadBrightness, loadGame, loadMuted, loadStreak, loadTheme, saveBrightness, saveGame, saveMuted, saveTheme } from './lib/storage'
+import type { Brightness, RoundResult, Theme } from './lib/types'
 import type { DailyResponse } from './shared/tiers'
 import { MAX_SCORE } from './shared/tiers'
 
@@ -15,6 +15,7 @@ type Phase = 'loading' | 'error' | 'landing' | 'playing' | 'results'
 export default function App() {
   const [theme, setTheme] = useState<Theme>(loadTheme)
   const [muted, setMuted] = useState<boolean>(loadMuted)
+  const [brightness, setBrightness] = useState<Brightness>(loadBrightness)
   const [phase, setPhase] = useState<Phase>('loading')
   const [daily, setDaily] = useState<DailyResponse | null>(null)
   const [results, setResults] = useState<RoundResult[]>([])
@@ -28,6 +29,10 @@ export default function App() {
     saveTheme(theme)
     setSfxTheme(theme)
   }, [theme])
+  useEffect(() => {
+    document.documentElement.dataset.brightness = brightness
+    saveBrightness(brightness)
+  }, [brightness])
   useEffect(() => {
     setSfxMuted(muted)
     saveMuted(muted)
@@ -148,6 +153,11 @@ export default function App() {
           sfx.click()
         }}
         onMuted={setMuted}
+        brightness={brightness}
+        onBrightness={(b) => {
+          setBrightness(b)
+          sfx.click()
+        }}
         onHome={phase === 'playing' || phase === 'results' ? goHome : undefined}
       />
       {body}

@@ -5,7 +5,7 @@ Built with Vite + React + TypeScript, running on Cloudflare Workers (static fron
 
 ## How it works
 
-Everyone gets the same 7 prompts each day (picked deterministically from the bank by UTC date, Day 1 = 2026-12-10).
+Everyone gets the same 7 prompts each day (picked deterministically from the bank by UTC date, Day 1 = 2026-12-10). The day is balanced: 3 trivia (cross-series questions like villain lines, powers, mentors, studios), 2 themed (narrow per-series lists) and 2 broad character prompts. Each kind has its own shuffled cycle, so nothing repeats until that kind's pool is used up.
 Each prompt has a list of accepted answers with a rarity tier. Typing an answer calls `/api/answer` (handled by the Worker in `worker/`), which matches it
 against the bank on the server, so the answers are never shipped to the browser. Matching ignores case, accents,
 punctuation and spacing, and forgives small typos on longer names (but refuses to guess when a typo is ambiguous).
@@ -47,7 +47,7 @@ Each series lives in `worker/data/series/<name>.ts`. A prompt looks like this:
       ],
     }
 
-The 30 newer series (Attack on Titan through Mashle) use one broad prompt each, "Name a <Series> character", Krillion-style: any real character counts and the more obscure, the rarer the tier. The original 20 use narrower themed prompts.
+The 30 newer series (Attack on Titan through Mashle) use one broad prompt each, "Name a <Series> character", Krillion-style: any real character counts and the more obscure, the rarer the tier. The original 20 use narrower themed prompts. Cross-series trivia lives in `anime-culture.ts`, `battle-techniques.ts`, `shounen-powers.ts` and `shounen-archetypes.ts`; the `kind` of each prompt is worked out in `worker/data/index.ts`.
 
 Tier 1 is the most obvious answer and tier 5 the deepest cut. Register new files in `worker/data/index.ts`,
 then run `npm run validate`. The tiers are first estimates and should be reviewed by someone who knows the series.

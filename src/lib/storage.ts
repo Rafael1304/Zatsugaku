@@ -1,4 +1,4 @@
-import type { RoundResult, Theme } from './types'
+import type { Brightness, RoundResult, Theme } from './types'
 
 // localStorage can throw (private mode, blocked storage) — never let it break the game.
 function get(key: string): string | null {
@@ -22,6 +22,13 @@ export function loadTheme(): Theme {
 }
 export function saveTheme(t: Theme) {
   set('zatsugaku:theme', t)
+}
+export function loadBrightness(): Brightness {
+  const b = get('zatsugaku:brightness')
+  return b === 'dim' || b === 'bright' ? b : 'normal'
+}
+export function saveBrightness(b: Brightness) {
+  set('zatsugaku:brightness', b)
 }
 export function loadMuted(): boolean {
   return get('zatsugaku:muted') === '1'

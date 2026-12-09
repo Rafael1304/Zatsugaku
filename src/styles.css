@@ -742,3 +742,14 @@ button:focus-visible, input:focus-visible, [role='button']:focus-visible {
   .home-btn { padding: 5px 9px; font-size: 14px; }
   .controls { gap: 6px; padding-left: 18px; padding-right: 18px; }
 }
+
+/* Brightness: a filter on the root is safe for fixed children (a filter on .app would not be). */
+html { transition: filter 0.2s ease; }
+html[data-brightness='dim'] { filter: brightness(0.78) contrast(1.03); }
+html[data-brightness='bright'] { filter: brightness(1.18) contrast(0.98); }
+.controls { gap: 6px; }
+@media (max-width: 400px) {
+  .icon-btn { width: 32px; height: 32px; font-size: 15px; }
+  .home-btn { padding: 4px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { html { transition: none; } }

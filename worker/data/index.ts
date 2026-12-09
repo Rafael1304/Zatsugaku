@@ -48,7 +48,9 @@ import saintSeiya from './series/saint-seiya'
 import sakamotoDays from './series/sakamoto-days'
 import sevenDeadlySins from './series/seven-deadly-sins'
 import shamanKing from './series/shaman-king'
+import shounenArchetypes from './series/shounen-archetypes'
 import shounenMix from './series/shounen-mix'
+import shounenPowers from './series/shounen-powers'
 import slamDunk from './series/slam-dunk'
 import soulEater from './series/soul-eater'
 import spyXFamily from './series/spy-x-family'
@@ -59,16 +61,34 @@ import yuYuHakusho from './series/yu-yu-hakusho'
 import zatchBell from './series/zatch-bell'
 
 export const SERIES: SeriesDef[] = [
-  akameGaKill, animeCulture, assassinationClassroom, attackOnTitan, battleTechniques, blackClover, bleach, blueExorcist, blueLock, chainsawMan, dGrayMan, dandadan, deathNote, demonSlayer, drStone, dragonBall, dragonBallLore, dragonQuestDai, fairyTail, fireForce, fistOfTheNorthStar, foodWars, fullmetalAlchemist, gintama, haikyuu, hajimeNoIppo, hunterXHunter, inuyasha, jojosBizarreAdventure, jujutsuKaisen, kaijuNo8, katekyoHitmanReborn, kurokosBasketball, magi, mashle, mobPsycho100, myHeroAcademia, naruto, narutoLore, onePiece, onePieceLore, promisedNeverland, rurouniKenshin, saintSeiya, sakamotoDays, sevenDeadlySins, shamanKing, shounenMix, slamDunk, soulEater, spyXFamily, tokyoRevengers, toriko, yuGiOh, yuYuHakusho, zatchBell,
+  akameGaKill, animeCulture, assassinationClassroom, attackOnTitan, battleTechniques, blackClover, bleach, blueExorcist, blueLock, chainsawMan, dGrayMan, dandadan, deathNote, demonSlayer, drStone, dragonBall, dragonBallLore, dragonQuestDai, fairyTail, fireForce, fistOfTheNorthStar, foodWars, fullmetalAlchemist, gintama, haikyuu, hajimeNoIppo, hunterXHunter, inuyasha, jojosBizarreAdventure, jujutsuKaisen, kaijuNo8, katekyoHitmanReborn, kurokosBasketball, magi, mashle, mobPsycho100, myHeroAcademia, naruto, narutoLore, onePiece, onePieceLore, promisedNeverland, rurouniKenshin, saintSeiya, sakamotoDays, sevenDeadlySins, shamanKing, shounenArchetypes, shounenMix, shounenPowers, slamDunk, soulEater, spyXFamily, tokyoRevengers, toriko, yuGiOh, yuYuHakusho, zatchBell,
 ]
+
+/**
+ * Daily balance: every day mixes the three kinds so it doesn't turn into seven "name a character" rounds.
+ *  - character: one broad "Name a <Series> character" per series (id ends in -characters)
+ *  - trivia: cross-series / culture questions (catchphrases, powers, roles, studios, ...)
+ *  - themed: narrower per-series prompts (Akatsuki members, Gotei 13 captains, ...)
+ */
+export type PromptKind = 'character' | 'trivia' | 'themed'
+
+const TRIVIA_SERIES = new Set(['Anime Culture', 'Battle Techniques', 'Shounen Powers', 'Shounen Archetypes'])
+const TRIVIA_IDS = new Set(['naruto-jutsu', 'naruto-kage', 'op-straw-hats', 'db-transformations', 'jojo-stands'])
+
+function kindOf(id: string, series: string): PromptKind {
+  if (TRIVIA_SERIES.has(series) || TRIVIA_IDS.has(id)) return 'trivia'
+  if (id.endsWith('-characters')) return 'character'
+  return 'themed'
+}
 
 export interface BankPrompt {
   id: string
   series: string
   text: string
+  kind: PromptKind
   def: PromptDef
 }
 
 export const BANK: BankPrompt[] = SERIES.flatMap((s) =>
-  s.prompts.map((p) => ({ id: p.id, series: s.series, text: p.text, def: p })),
+  s.prompts.map((p) => ({ id: p.id, series: s.series, text: p.text, kind: kindOf(p.id, s.series), def: p })),
 )
