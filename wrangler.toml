@@ -2,6 +2,9 @@ name = "zatsugaku"
 main = "worker/index.ts"
 compatibility_date = "2025-01-01"
 
+# Serve the site on the free <name>.<account>.workers.dev address.
+workers_dev = true
+
 # The Vite build (npm run build) outputs to ./dist and is served as static assets.
 # Requests that don't match a file (like /api/*) run the Worker in worker/index.ts.
 [assets]
