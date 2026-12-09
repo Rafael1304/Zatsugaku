@@ -135,6 +135,11 @@ export default function App() {
   return (
     <div className="app">
       <div className="bg" aria-hidden="true" />
+      <div className="sfx-layer" aria-hidden="true">
+        <span className="sfx sfx-l">ゴゴゴゴゴ</span>
+        <span className="sfx sfx-r">ドドドドド</span>
+      </div>
+      <div className="frame" aria-hidden="true" />
       <Controls
         theme={theme}
         muted={muted}

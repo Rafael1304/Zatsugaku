@@ -24,13 +24,17 @@ export default function Landing({ day, streak, resuming, finished, onBegin, onVi
       </p>
 
       <div className="daily-chip">
+        <span className="chapter" aria-hidden="true">第{day}話</span>
         <span>Daily #{day}</span>
         {streak > 0 && <span className="streak">🔥 {streak} day streak</span>}
       </div>
 
-      <button type="button" className="btn-primary" onClick={finished ? onViewResult : onBegin}>
-        {finished ? "VIEW TODAY'S RESULT" : resuming ? 'RESUME BATTLE' : 'BEGIN BATTLE'}
-      </button>
+      <div className="cta">
+        <span className="cta-burst" aria-hidden="true" />
+        <button type="button" className="btn-primary" onClick={finished ? onViewResult : onBegin}>
+          {finished ? "VIEW TODAY'S RESULT" : resuming ? 'RESUME BATTLE' : 'BEGIN BATTLE'}
+        </button>
+      </div>
 
       <ul className="modes" aria-label="Game modes">
         <li className="mode on">

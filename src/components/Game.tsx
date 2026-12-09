@@ -9,6 +9,9 @@ import {
 } from '../shared/tiers'
 import type { RoundResult } from '../lib/types'
 
+// Manga sound-effect lettering that pops beside the tier name
+const IMPACT_SFX: Record<number, string> = { 0: 'シーン…', 1: 'ペチッ', 2: 'ビシッ!', 3: 'ズバッ!!', 4: 'ドォン!!', 5: 'ゴゴゴゴ!!' }
+
 interface Props {
   daily: DailyResponse
   initialResults: RoundResult[]
@@ -195,6 +198,8 @@ export default function Game({ daily, initialResults, initialStartedAt, onProgre
             tabIndex={0}
             onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && advance(resultsRef.current)}
           >
+            <div className="reveal-burst" key={`b${idx}`} aria-hidden="true" />
+            <div className="reveal-sfx" key={`s${idx}`} aria-hidden="true">{IMPACT_SFX[last.tier]}</div>
             <div className="reveal-tier" key={idx}>{TIER_NAMES[last.tier]}</div>
             <div className="reveal-points">{last.points > 0 ? `+${last.points}` : '0'}</div>
             <div className="reveal-name">
@@ -219,7 +224,7 @@ export default function Game({ daily, initialResults, initialStartedAt, onProgre
               className="answer-input"
               value={input}
               maxLength={60}
-              placeholder="Type one answer…"
+              placeholder="Type an answer…"
               autoComplete="off"
               autoCorrect="off"
               autoCapitalize="words"
