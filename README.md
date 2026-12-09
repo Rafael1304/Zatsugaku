@@ -1,12 +1,12 @@
 # Zatsugaku 雑学
 
 A daily shounen anime trivia game. Seven prompts, 25 seconds each, and the rarer your answer, the harder it hits.
-Built with Vite + React + TypeScript, running on Cloudflare Pages (static frontend + Pages Functions API).
+Built with Vite + React + TypeScript, running on Cloudflare Workers (static frontend served as Workers Assets, plus a small Worker for the API).
 
 ## How it works
 
 Everyone gets the same 7 prompts each day (picked deterministically from the bank by UTC date, Day 1 = 2026-12-10).
-Each prompt has a list of accepted answers with a rarity tier. Typing an answer calls `/api/answer`, which matches it
+Each prompt has a list of accepted answers with a rarity tier. Typing an answer calls `/api/answer` (handled by the Worker in `worker/`), which matches it
 against the bank on the server, so the answers are never shipped to the browser. Matching ignores case, accents,
 punctuation and spacing, and forgives small typos on longer names (but refuses to guess when a typo is ambiguous).
 
@@ -16,25 +16,27 @@ Two themes (Hero and Villain), synthesized sound effects (Web Audio, no files), 
 ## Run it locally
 
     npm install
-    npm run pages:dev     # builds, then serves the site + API at http://127.0.0.1:8788
+    npm run cf:dev        # builds, then serves the site + API at http://127.0.0.1:8788
 
-For frontend hot reload, run `npm run pages:dev` in one terminal and `npm run dev` in another (Vite proxies /api).
+For frontend hot reload, run `npm run cf:dev` in one terminal and `npm run dev` in another (Vite proxies /api).
 
     npm test              # matcher + daily picker tests
     npm run validate      # checks the answer bank for duplicate aliases, bad tiers, thin prompts
     npm run typecheck
 
-## Deploy on Cloudflare Pages
+## Deploy on Cloudflare
 
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick this repo.
-2. Framework preset: Vite (or None). Build command: `npm run build`. Build output directory: `dist`.
-3. Save and deploy. The `functions/` folder is picked up automatically, so no bindings or env vars are needed for v1.
+Connect the repo in the Cloudflare dashboard (Workers & Pages → Create → Import a repository). Use these settings:
 
-Every push to `main` redeploys.
+    Build command:   npm run build
+    Deploy command:  npx wrangler deploy
+
+`wrangler.toml` already points at `worker/index.ts` and serves `dist/` as static assets, so no bindings or
+environment variables are needed for v1. Every push to `main` redeploys.
 
 ## Adding content
 
-Each series lives in `functions/_data/series/<name>.ts`. A prompt looks like this:
+Each series lives in `worker/data/series/<name>.ts`. A prompt looks like this:
 
     {
       id: 'naruto-akatsuki',            // unique, never reused
@@ -45,7 +47,7 @@ Each series lives in `functions/_data/series/<name>.ts`. A prompt looks like thi
       ],
     }
 
-Tier 1 is the most obvious answer and tier 5 the deepest cut. Register new files in `functions/_data/index.ts`,
+Tier 1 is the most obvious answer and tier 5 the deepest cut. Register new files in `worker/data/index.ts`,
 then run `npm run validate`. The tiers are first estimates and should be reviewed by someone who knows the series.
 
 ## Known limits (v1)

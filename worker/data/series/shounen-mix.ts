@@ -1,4 +1,4 @@
-import type { SeriesDef } from '../../_lib/match'
+import type { SeriesDef } from '../../lib/match'
 
 // Cross-series prompts: any shounen anime counts.
 export default {

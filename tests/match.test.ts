@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { buildIndex, editDistance, matchAnswer, normalize } from '../functions/_lib/match'
-import { BANK } from '../functions/_data'
-import { dayInfo, pickDaily } from '../functions/_lib/daily'
+import { buildIndex, editDistance, matchAnswer, normalize } from '../worker/lib/match'
+import { BANK } from '../worker/data'
+import { dayInfo, pickDaily } from '../worker/lib/daily'
 
 const idx = buildIndex({
   id: 't',

@@ -1,4 +1,4 @@
-import type { SeriesDef } from '../_lib/match'
+import type { SeriesDef } from '../lib/match'
 
 // Each series file default-exports a SeriesDef. Add new files here.
 import naruto from './series/naruto'
@@ -33,7 +33,7 @@ export interface BankPrompt {
   id: string
   series: string
   text: string
-  def: import('../_lib/match').PromptDef
+  def: import('../lib/match').PromptDef
 }
 
 export const BANK: BankPrompt[] = SERIES.flatMap((s) =>

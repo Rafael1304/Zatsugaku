@@ -1,4 +1,4 @@
-import type { SeriesDef } from '../../_lib/match'
+import type { SeriesDef } from '../../lib/match'
 
 // Answer tuples: [tier, canonical name, ...aliases]. Tier 1 = most obvious ... 5 = deepest cut.
 export default {

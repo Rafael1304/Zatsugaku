@@ -1,4 +1,4 @@
-import type { SeriesDef } from '../../_lib/match'
+import type { SeriesDef } from '../../lib/match'
 
 export default {
   series: 'Blue Exorcist',

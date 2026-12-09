@@ -1,6 +1,6 @@
 // Checks the answer bank for mistakes. Run: npm run validate
-import { SERIES } from '../functions/_data'
-import { normalize } from '../functions/_lib/match'
+import { SERIES } from '../worker/data'
+import { normalize } from '../worker/lib/match'
 
 let errors = 0
 let warnings = 0

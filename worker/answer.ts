@@ -1,7 +1,7 @@
-import { BANK } from '../_data'
-import { dayInfo, pickDaily } from '../_lib/daily'
-import { buildIndex, matchAnswer, type PromptIndex } from '../_lib/match'
-import { TIER_POINTS, type AnswerResponse } from '../../src/shared/tiers'
+import { BANK } from './data'
+import { dayInfo, pickDaily } from './lib/daily'
+import { buildIndex, matchAnswer, type PromptIndex } from './lib/match'
+import { TIER_POINTS, type AnswerResponse } from '../src/shared/tiers'
 
 const indexCache = new Map<string, PromptIndex>()
 
@@ -10,7 +10,7 @@ function bad(status: number, error: string) {
 }
 
 // POST /api/answer  { promptId, answer } -> { valid, tier, points, canonical? }
-export const onRequestPost: PagesFunction = async ({ request }) => {
+export async function handleAnswer(request: Request): Promise<Response> {
   let body: { promptId?: unknown; answer?: unknown }
   try {
     body = await request.json()
@@ -37,7 +37,3 @@ export const onRequestPost: PagesFunction = async ({ request }) => {
     : { valid: false, tier: 0, points: 0 }
   return Response.json(res, { headers: { 'Cache-Control': 'no-store' } })
 }
-
-// Anything but POST is a mistake (otherwise Pages would fall through to the SPA's index.html).
-export const onRequest: PagesFunction = async () =>
-  new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } })
