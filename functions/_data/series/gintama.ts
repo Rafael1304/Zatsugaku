@@ -1,0 +1,52 @@
+import type { SeriesDef } from '../../_lib/match'
+
+export default {
+  series: 'Gintama',
+  prompts: [
+    {
+      id: 'gintama-shinsengumi',
+      text: 'Name a member of the Shinsengumi',
+      answers: [
+        [1, 'Isao Kondo', 'Kondo', 'Kondo Isao'],
+        [1, 'Toshiro Hijikata', 'Hijikata', 'Hijikata Toshiro'],
+        [1, 'Sougo Okita', 'Okita', 'Sogo Okita', 'Okita Sougo'],
+        [2, 'Sagaru Yamazaki', 'Yamazaki'],
+        [3, 'Kamotaro Ito', 'Ito Kamotaro', 'Itou Kamotaro'],
+        [3, 'Shimaru Saito', 'Saito Shimaru', 'Saito'],
+        [4, 'Isaburo Sasaki', 'Sasaki Isaburo', 'Sasaki'],
+        [4, 'Nobume Imai', 'Imai Nobume', 'Nobume'],
+      ],
+    },
+    {
+      id: 'gintama-yorozuya-world',
+      text: 'Name a Gintama character',
+      answers: [
+        [1, 'Gintoki Sakata', 'Gintoki', 'Sakata Gintoki', 'Gin San', 'Gin-san'],
+        [1, 'Kagura'],
+        [1, 'Shinpachi Shimura', 'Shinpachi', 'Shimura Shinpachi'],
+        [2, 'Sadaharu'],
+        [2, 'Katsura Kotaro', 'Katsura', 'Zura', 'Kotaro Katsura'],
+        [2, 'Elizabeth'],
+        [2, 'Takasugi Shinsuke', 'Takasugi', 'Shinsuke Takasugi'],
+        [2, 'Tatsuma Sakamoto', 'Sakamoto', 'Sakamoto Tatsuma'],
+        [2, 'Otae Shimura', 'Otae', 'Tae Shimura', 'Shimura Tae'],
+        [2, 'Isao Kondo', 'Kondo'],
+        [2, 'Toshiro Hijikata', 'Hijikata'],
+        [2, 'Sougo Okita', 'Okita', 'Sogo Okita'],
+        [3, 'Otose', 'Otose Sagami', 'Madam Otose'],
+        [3, 'Catherine', 'Cathy'],
+        [3, 'Umibozu'],
+        [3, 'Tsukuyo'],
+        [3, 'Hasegawa', 'Madao', 'Taizo Hasegawa'],
+        [4, 'Kamui'],
+        [4, 'Abuto'],
+        [4, 'Housen', 'Hosen'],
+        [4, 'Yoshida Shoyo', 'Shoyo Yoshida'],
+        [4, 'Utsuro'],
+        [4, 'Nobume Imai', 'Imai Nobume'],
+        [4, 'Matako Kijima', 'Kijima Matako'],
+        [4, 'Bansai Kawakami', 'Kawakami Bansai'],
+      ],
+    },
+  ],
+} satisfies SeriesDef

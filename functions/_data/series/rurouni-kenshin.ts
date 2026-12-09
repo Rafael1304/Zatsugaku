@@ -1,0 +1,40 @@
+import type { SeriesDef } from '../../_lib/match'
+
+export default {
+  series: 'Rurouni Kenshin',
+  prompts: [
+    {
+      id: 'kenshin-characters',
+      text: 'Name a Rurouni Kenshin character',
+      answers: [
+        [1, 'Kenshin Himura', 'Kenshin', 'Himura Kenshin', 'Battosai', 'Hitokiri Battosai'],
+        [1, 'Kaoru Kamiya', 'Kaoru', 'Kamiya Kaoru'],
+        [1, 'Sanosuke Sagara', 'Sanosuke', 'Sano'],
+        [1, 'Yahiko Myojin', 'Yahiko'],
+        [1, 'Hajime Saito', 'Saito', 'Saito Hajime'],
+        [1, 'Makoto Shishio', 'Shishio', 'Shishio Makoto'],
+        [2, 'Megumi Takani', 'Megumi'],
+        [2, 'Aoshi Shinomori', 'Aoshi', 'Shinomori Aoshi'],
+        [2, 'Misao Makimachi', 'Misao'],
+        [2, 'Sojiro Seta', 'Soujiro', 'Seta Sojiro'],
+        [2, 'Seijuro Hiko', 'Hiko', 'Hiko Seijuro', 'Hiko Seijuro XIII'],
+        [2, 'Enishi Yukishiro', 'Enishi', 'Yukishiro Enishi'],
+        [3, 'Tomoe Yukishiro', 'Tomoe', 'Yukishiro Tomoe'],
+        [3, 'Hannya'],
+        [3, 'Hyottoko'],
+        [3, 'Beshimi'],
+        [3, 'Shikijo'],
+        [3, 'Anji Yukyuzan', 'Anji'],
+        [3, 'Cho Sawagejo', 'Cho'],
+        [3, 'Jin-e Udo', 'Jine Udo', 'Jin E Udo'],
+        [3, 'Gohei Hiruma', 'Gohei'],
+        [4, 'Okina'],
+        [4, 'Kamatari Honjo', 'Kamatari'],
+        [4, 'Yumi Komagata', 'Yumi'],
+        [4, 'Kogoro Katsura', 'Katsura Kogoro'],
+        [4, 'Tsunan Tsunan', 'Tsunan'],
+        [4, 'Kurogasa'],
+      ],
+    },
+  ],
+} satisfies SeriesDef

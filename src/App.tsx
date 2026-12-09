@@ -1,0 +1,130 @@
+import { useCallback, useEffect, useState } from 'react'
+import Controls from './components/Controls'
+import Game from './components/Game'
+import Landing from './components/Landing'
+import Results from './components/Results'
+import { fetchDaily } from './lib/api'
+import { sfx, setMuted as setSfxMuted, setSfxTheme } from './lib/sfx'
+import { bumpStreak, loadGame, loadMuted, loadStreak, loadTheme, saveGame, saveMuted, saveTheme } from './lib/storage'
+import type { RoundResult, Theme } from './lib/types'
+import type { DailyResponse } from './shared/tiers'
+import { MAX_SCORE } from './shared/tiers'
+
+type Phase = 'loading' | 'error' | 'landing' | 'playing' | 'results'
+
+export default function App() {
+  const [theme, setTheme] = useState<Theme>(loadTheme)
+  const [muted, setMuted] = useState<boolean>(loadMuted)
+  const [phase, setPhase] = useState<Phase>('loading')
+  const [daily, setDaily] = useState<DailyResponse | null>(null)
+  const [results, setResults] = useState<RoundResult[]>([])
+  const [startedAt, setStartedAt] = useState<number | undefined>(undefined)
+  const [streak, setStreak] = useState(loadStreak().streak)
+
+  // Theme + mute are applied to the document / sound engine and persisted.
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    saveTheme(theme)
+    setSfxTheme(theme)
+  }, [theme])
+  useEffect(() => {
+    setSfxMuted(muted)
+    saveMuted(muted)
+  }, [muted])
+
+  const load = useCallback(async () => {
+    setPhase('loading')
+    try {
+      const d = await fetchDaily()
+      setDaily(d)
+      const saved = loadGame(d.day)
+      if (saved?.done) {
+        setResults(saved.results)
+        setPhase('results')
+      } else {
+        setResults(saved?.results ?? [])
+        setStartedAt(saved?.promptStartedAt)
+        setPhase('landing')
+      }
+    } catch {
+      setPhase('error')
+    }
+  }, [])
+
+  useEffect(() => {
+    void load()
+  }, [load])
+
+  const onProgress = useCallback(
+    (r: RoundResult[], promptStartedAt: number) => {
+      if (!daily) return
+      saveGame({ day: daily.day, results: r, done: false, promptStartedAt })
+    },
+    [daily],
+  )
+
+  const onFinish = useCallback(
+    (r: RoundResult[]) => {
+      if (!daily) return
+      saveGame({ day: daily.day, results: r, done: true })
+      setStreak(bumpStreak(daily.day))
+      setResults(r)
+      setPhase('results')
+      const total = r.reduce((a, x) => a + x.points, 0)
+      sfx.finish(total / MAX_SCORE)
+    },
+    [daily],
+  )
+
+  let body
+  if (phase === 'loading') {
+    body = <main className="screen center"><p className="loading">Charging up…</p></main>
+  } else if (phase === 'error' || !daily) {
+    body = (
+      <main className="screen center">
+        <p>Couldn't load today's battle.</p>
+        <button type="button" className="btn-primary" onClick={() => void load()}>TRY AGAIN</button>
+      </main>
+    )
+  } else if (phase === 'landing') {
+    body = (
+      <Landing
+        day={daily.day}
+        streak={streak}
+        resuming={results.length > 0}
+        onBegin={() => {
+          sfx.start()
+          setPhase('playing')
+        }}
+      />
+    )
+  } else if (phase === 'playing') {
+    body = (
+      <Game
+        daily={daily}
+        initialResults={results}
+        initialStartedAt={startedAt}
+        onProgress={onProgress}
+        onFinish={onFinish}
+      />
+    )
+  } else {
+    body = <Results day={daily.day} results={results} streak={streak} />
+  }
+
+  return (
+    <div className="app">
+      <div className="bg" aria-hidden="true" />
+      <Controls
+        theme={theme}
+        muted={muted}
+        onTheme={(t) => {
+          setTheme(t)
+          sfx.click()
+        }}
+        onMuted={setMuted}
+      />
+      {body}
+    </div>
+  )
+}

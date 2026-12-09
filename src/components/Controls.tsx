@@ -1,0 +1,43 @@
+import type { Theme } from '../lib/types'
+
+interface Props {
+  theme: Theme
+  muted: boolean
+  onTheme: (t: Theme) => void
+  onMuted: (m: boolean) => void
+}
+
+// Hero / Villain switcher + mute toggle, shown on every screen.
+export default function Controls({ theme, muted, onTheme, onMuted }: Props) {
+  return (
+    <div className="controls">
+      <div className="theme-switch" role="group" aria-label="Theme">
+        <button
+          type="button"
+          className={theme === 'hero' ? 'on' : ''}
+          aria-pressed={theme === 'hero'}
+          onClick={() => onTheme('hero')}
+        >
+          Hero
+        </button>
+        <button
+          type="button"
+          className={theme === 'villain' ? 'on' : ''}
+          aria-pressed={theme === 'villain'}
+          onClick={() => onTheme('villain')}
+        >
+          Villain
+        </button>
+      </div>
+      <button
+        type="button"
+        className="icon-btn"
+        aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
+        aria-pressed={muted}
+        onClick={() => onMuted(!muted)}
+      >
+        {muted ? '🔇' : '🔊'}
+      </button>
+    </div>
+  )
+}

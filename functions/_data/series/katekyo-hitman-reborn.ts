@@ -1,0 +1,43 @@
+import type { SeriesDef } from '../../_lib/match'
+
+export default {
+  series: 'Katekyo Hitman Reborn!',
+  prompts: [
+    {
+      id: 'reborn-characters',
+      text: 'Name a character from Katekyo Hitman Reborn!',
+      answers: [
+        [1, 'Reborn'],
+        [1, 'Tsuna Sawada', 'Tsuna', 'Tsunayoshi Sawada', 'Dame Tsuna'],
+        [1, 'Hayato Gokudera', 'Gokudera'],
+        [1, 'Takeshi Yamamoto', 'Yamamoto'],
+        [1, 'Kyoya Hibari', 'Hibari'],
+        [1, 'Mukuro Rokudo', 'Mukuro'],
+        [2, 'Lambo'],
+        [2, 'I-Pin', 'I Pin', 'Ipin'],
+        [2, 'Ryohei Sasagawa', 'Ryohei'],
+        [2, 'Dino', 'Dino Cavallone'],
+        [2, 'Xanxus'],
+        [2, 'Byakuran'],
+        [3, 'Bianchi'],
+        [3, 'Fuuta', 'Fuuta de la Stella'],
+        [3, 'Kyoko Sasagawa', 'Kyoko'],
+        [3, 'Haru Miura', 'Haru'],
+        [3, 'Chrome Dokuro', 'Chrome'],
+        [3, 'Squalo', 'Superbi Squalo'],
+        [3, 'Belphegor', 'Bel'],
+        [3, 'Fon'],
+        [3, 'Lal Mirch'],
+        [3, 'Enma Kozato', 'Enma'],
+        [4, 'Viper', 'Mammon'],
+        [4, 'Lussuria'],
+        [4, 'Levi-A-Than', 'Levi A Than', 'Levi'],
+        [4, 'Basil'],
+        [4, 'Colonnello'],
+        [4, 'Skull'],
+        [4, 'Verde'],
+        [4, 'Shamal', 'Dr Shamal'],
+      ],
+    },
+  ],
+} satisfies SeriesDef

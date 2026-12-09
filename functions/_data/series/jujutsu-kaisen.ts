@@ -1,0 +1,52 @@
+import type { SeriesDef } from '../../_lib/match'
+
+export default {
+  series: 'Jujutsu Kaisen',
+  prompts: [
+    {
+      id: 'jjk-specialgrade',
+      text: 'Name a Special Grade sorcerer or curse',
+      answers: [
+        [1, 'Satoru Gojo', 'Gojo'],
+        [1, 'Ryomen Sukuna', 'Sukuna'],
+        [2, 'Yuta Okkotsu', 'Yuta'],
+        [2, 'Suguru Geto', 'Geto'],
+        [2, 'Mahito'],
+        [2, 'Jogo'],
+        [3, 'Hanami'],
+        [3, 'Dagon'],
+        [3, 'Yuki Tsukumo', 'Yuki'],
+        [3, 'Rika Orimoto', 'Rika'],
+        [4, 'Kenjaku'],
+        [4, 'Tengen'],
+      ],
+    },
+    {
+      id: 'jjk-technique',
+      text: 'Name a cursed technique or Domain Expansion',
+      answers: [
+        [1, 'Limitless', 'Infinity', 'Six Eyes'],
+        [1, 'Unlimited Void', 'Infinite Void'],
+        [1, 'Malevolent Shrine'],
+        [2, 'Black Flash'],
+        [2, 'Cursed Speech'],
+        [2, 'Ten Shadows Technique', 'Ten Shadows', 'Divine Dogs'],
+        [2, 'Reverse Cursed Technique', 'Reverse Curse Technique', 'RCT'],
+        [3, 'Boogie Woogie'],
+        [3, 'Straw Doll Technique', 'Straw Doll', 'Resonance'],
+        [3, 'Blood Manipulation'],
+        [3, 'Idle Transfiguration'],
+        [3, 'Cleave', 'Dismantle'],
+        [3, 'Coffin of the Iron Mountain'],
+        [3, 'Self Embodiment of Perfection'],
+        [3, 'Chimera Shadow Garden'],
+        [3, 'Idle Death Gamble'],
+        [4, 'Ratio Technique', 'Seven Three Technique'],
+        [4, 'Divergent Fist'],
+        [4, 'Horizon of the Captivating Skandha'],
+        [4, 'Authentic Mutual Love'],
+        [5, 'Time Cell Moon Palace'],
+      ],
+    },
+  ],
+} satisfies SeriesDef

@@ -1,0 +1,51 @@
+import type { SeriesDef } from '../../_lib/match'
+
+export default {
+  series: 'One Piece',
+  prompts: [
+    {
+      id: 'onepiece-warlords',
+      text: 'Name a Warlord of the Sea (Shichibukai), past or present',
+      answers: [
+        [1, 'Dracule Mihawk', 'Mihawk', 'Hawk Eyes'],
+        [1, 'Donquixote Doflamingo', 'Doflamingo', 'Doffy'],
+        [1, 'Crocodile', 'Sir Crocodile'],
+        [2, 'Boa Hancock', 'Hancock'],
+        [2, 'Trafalgar Law', 'Law', 'Trafalgar D Water Law'],
+        [2, 'Buggy', 'Buggy the Clown'],
+        [2, 'Marshall D Teach', 'Blackbeard', 'Teach'],
+        [3, 'Jinbe', 'Jimbei'],
+        [3, 'Bartholomew Kuma', 'Kuma'],
+        [3, 'Gecko Moria', 'Moria'],
+      ],
+    },
+    {
+      id: 'onepiece-devilfruit',
+      text: 'Name a Devil Fruit',
+      answers: [
+        [1, 'Gomu Gomu no Mi', 'Gum Gum Fruit', 'Gomu Gomu', 'Gum Gum', 'Rubber Fruit'],
+        [2, 'Mera Mera no Mi', 'Flame Flame Fruit', 'Mera Mera', 'Flame Flame'],
+        [2, 'Hito Hito no Mi', 'Human Human Fruit', 'Hito Hito', 'Human Human'],
+        [2, 'Gura Gura no Mi', 'Tremor Tremor Fruit', 'Gura Gura', 'Quake Quake Fruit'],
+        [2, 'Yami Yami no Mi', 'Dark Dark Fruit', 'Yami Yami', 'Dark Dark'],
+        [2, 'Ope Ope no Mi', 'Op Op Fruit', 'Ope Ope', 'Op Op'],
+        [3, 'Hana Hana no Mi', 'Flower Flower Fruit', 'Hana Hana'],
+        [3, 'Suna Suna no Mi', 'Sand Sand Fruit', 'Suna Suna'],
+        [3, 'Goro Goro no Mi', 'Rumble Rumble Fruit', 'Goro Goro'],
+        [3, 'Magu Magu no Mi', 'Magma Magma Fruit', 'Magu Magu'],
+        [3, 'Pika Pika no Mi', 'Glint Glint Fruit', 'Pika Pika'],
+        [3, 'Hie Hie no Mi', 'Ice Ice Fruit', 'Hie Hie'],
+        [3, 'Ito Ito no Mi', 'String String Fruit', 'Ito Ito'],
+        [3, 'Mochi Mochi no Mi', 'Mochi Mochi Fruit', 'Mochi Mochi'],
+        [3, 'Bara Bara no Mi', 'Chop Chop Fruit', 'Bara Bara'],
+        [4, 'Nikyu Nikyu no Mi', 'Paw Paw Fruit', 'Nikyu Nikyu'],
+        [4, 'Soru Soru no Mi', 'Soul Soul Fruit', 'Soru Soru'],
+        [4, 'Zushi Zushi no Mi', 'Gravity Gravity Fruit', 'Zushi Zushi'],
+        [4, 'Doku Doku no Mi', 'Poison Poison Fruit', 'Doku Doku'],
+        [4, 'Bomu Bomu no Mi', 'Bomb Bomb Fruit', 'Bomu Bomu'],
+        [4, 'Sube Sube no Mi', 'Smooth Smooth Fruit', 'Sube Sube'],
+        [4, 'Kilo Kilo no Mi', 'Kilo Kilo Fruit', 'Kilo Kilo'],
+      ],
+    },
+  ],
+} satisfies SeriesDef
