@@ -1,0 +1,48 @@
+import type { SeriesDef } from '../../lib/match'
+
+// Broad prompt: any valid character counts; the more obscure, the rarer the tier.
+export default {
+  series: "Blue Lock",
+  prompts: [
+    {
+      id: "blue-lock-characters",
+      text: "Name a Blue Lock character",
+      answers: [
+        [1, "Yoichi Isagi", "Isagi"],
+        [1, "Meguru Bachira", "Bachira"],
+        [1, "Seishiro Nagi", "Nagi"],
+        [1, "Rin Itoshi", "Rin"],
+        [1, "Sae Itoshi", "Sae"],
+        [2, "Reo Mikage", "Reo"],
+        [2, "Shoei Barou", "Barou"],
+        [2, "Ryusei Shidou", "Shidou"],
+        [2, "Hyoma Chigiri", "Chigiri"],
+        [2, "Jinpachi Ego", "Ego"],
+        [2, "Anri Teieri", "Anri"],
+        [2, "Rensuke Kunigami", "Kunigami"],
+        [2, "Michael Kaiser", "Kaiser"],
+        [2, "Alexis Ness", "Ness"],
+        [3, "Jyubei Aryu", "Aryu"],
+        [3, "Zantetsu Tsurugi", "Zantetsu"],
+        [3, "Jingo Raichi", "Raichi"],
+        [3, "Gin Gagamaru", "Gagamaru"],
+        [3, "Kenyu Yukimiya", "Yukimiya"],
+        [3, "Ikki Niko", "Niko"],
+        [3, "Nijiro Nanase", "Nanase"],
+        [3, "Gurimu Igarashi", "Igarashi"],
+        [3, "Eita Otoya", "Otoya"],
+        [3, "Iemon Okuhito", "Iemon"],
+        [3, "Ranze Kurona", "Kurona"],
+        [3, "Noel Noa"],
+        [3, "Marc Snuffy", "Snuffy"],
+        [3, "Yo Hiori", "Hiori"],
+        [4, "Don Lorenzo", "Lorenzo"],
+        [4, "Charles Chevalier", "Chevalier"],
+        [4, "Adam Blake", "Blake"],
+        [4, "Julian Loki", "Loki"],
+        [4, "Tabito Karasu", "Karasu"],
+        [5, "Tokimitsu Aoshi", "Aoshi"],
+      ],
+    },
+  ],
+} satisfies SeriesDef

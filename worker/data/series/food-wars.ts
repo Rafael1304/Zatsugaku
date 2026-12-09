@@ -1,0 +1,48 @@
+import type { SeriesDef } from '../../lib/match'
+
+// Broad prompt: any valid character counts; the more obscure, the rarer the tier.
+export default {
+  series: "Food Wars!",
+  prompts: [
+    {
+      id: "food-wars-characters",
+      text: "Name a Food Wars! character",
+      answers: [
+        [1, "Soma Yukihira", "Soma"],
+        [1, "Erina Nakiri", "Erina"],
+        [1, "Megumi Tadokoro", "Megumi"],
+        [2, "Ikumi Mito", "Ikumi"],
+        [2, "Takumi Aldini", "Takumi"],
+        [2, "Isami Aldini", "Isami"],
+        [2, "Alice Nakiri", "Alice"],
+        [2, "Ryo Kurokiba", "Kurokiba"],
+        [2, "Hisako Arato", "Hisako"],
+        [2, "Akira Hayama", "Hayama"],
+        [2, "Jouichirou Yukihira", "Jouichirou"],
+        [2, "Senzaemon Nakiri", "Senzaemon"],
+        [2, "Azami Nakiri", "Azami"],
+        [3, "Ryoko Sakaki", "Ryoko"],
+        [3, "Shun Ibusaki", "Ibusaki"],
+        [3, "Eishi Tsukasa", "Tsukasa"],
+        [3, "Rindou Kobayashi", "Rindou"],
+        [3, "Subaru Mimasaka", "Mimasaka"],
+        [3, "Nene Kinokuni", "Nene"],
+        [3, "Daigo Aoki", "Aoki"],
+        [3, "Gin Dojima", "Dojima"],
+        [3, "Satoshi Shoji", "Shoji"],
+        [3, "Fumio Daimidou", "Daimidou"],
+        [3, "Zenji Marui", "Marui"],
+        [3, "Yuki Yoshino", "Yoshino"],
+        [3, "Miyoko Hojo", "Hojo"],
+        [3, "Terunori Kuga", "Kuga"],
+        [4, "Sadatsuka Nakiri", "Sadatsuka"],
+        [4, "Urara Kawashima", "Urara"],
+        [4, "Mayumi Kurase", "Mayumi"],
+        [4, "Hinako Inui", "Hinako"],
+        [5, "Eizan Etsuya", "Eizan"],
+        [5, "Jun Shiomi", "Shiomi"],
+        [5, "Katsumi Muroi", "Muroi"],
+      ],
+    },
+  ],
+} satisfies SeriesDef

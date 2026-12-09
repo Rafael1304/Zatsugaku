@@ -1,39 +1,67 @@
-import type { SeriesDef } from '../lib/match'
+import type { SeriesDef, PromptDef } from '../lib/match'
 
-// Each series file default-exports a SeriesDef. Add new files here.
-import naruto from './series/naruto'
-import onepiece from './series/one-piece'
+// Each series file default-exports a SeriesDef. Add new files here (or run the generator).
+import akameGaKill from './series/akame-ga-kill'
+import assassinationClassroom from './series/assassination-classroom'
+import attackOnTitan from './series/attack-on-titan'
+import blackClover from './series/black-clover'
 import bleach from './series/bleach'
-import dragonball from './series/dragon-ball'
-import hxh from './series/hunter-x-hunter'
-import jjk from './series/jujutsu-kaisen'
-import mha from './series/my-hero-academia'
-import demonslayer from './series/demon-slayer'
-import blackclover from './series/black-clover'
-import fma from './series/fullmetal-alchemist'
-import yyh from './series/yu-yu-hakusho'
-import souleater from './series/soul-eater'
-import dgrayman from './series/d-gray-man'
-import blueexorcist from './series/blue-exorcist'
-import fireforce from './series/fire-force'
+import blueExorcist from './series/blue-exorcist'
+import blueLock from './series/blue-lock'
+import chainsawMan from './series/chainsaw-man'
+import dGrayMan from './series/d-gray-man'
+import dandadan from './series/dandadan'
+import deathNote from './series/death-note'
+import demonSlayer from './series/demon-slayer'
+import drStone from './series/dr-stone'
+import dragonBall from './series/dragon-ball'
+import dragonQuestDai from './series/dragon-quest-dai'
+import fairyTail from './series/fairy-tail'
+import fireForce from './series/fire-force'
+import fistOfTheNorthStar from './series/fist-of-the-north-star'
+import foodWars from './series/food-wars'
+import fullmetalAlchemist from './series/fullmetal-alchemist'
 import gintama from './series/gintama'
-import kenshin from './series/rurouni-kenshin'
+import haikyuu from './series/haikyuu'
+import hajimeNoIppo from './series/hajime-no-ippo'
+import hunterXHunter from './series/hunter-x-hunter'
+import inuyasha from './series/inuyasha'
+import jojosBizarreAdventure from './series/jojos-bizarre-adventure'
+import jujutsuKaisen from './series/jujutsu-kaisen'
+import kaijuNo8 from './series/kaiju-no-8'
+import katekyoHitmanReborn from './series/katekyo-hitman-reborn'
+import kurokosBasketball from './series/kurokos-basketball'
+import magi from './series/magi'
+import mashle from './series/mashle'
+import mobPsycho100 from './series/mob-psycho-100'
+import myHeroAcademia from './series/my-hero-academia'
+import naruto from './series/naruto'
+import onePiece from './series/one-piece'
+import promisedNeverland from './series/promised-neverland'
+import rurouniKenshin from './series/rurouni-kenshin'
+import saintSeiya from './series/saint-seiya'
+import sakamotoDays from './series/sakamoto-days'
+import sevenDeadlySins from './series/seven-deadly-sins'
+import shamanKing from './series/shaman-king'
+import shounenMix from './series/shounen-mix'
+import slamDunk from './series/slam-dunk'
+import soulEater from './series/soul-eater'
+import spyXFamily from './series/spy-x-family'
+import tokyoRevengers from './series/tokyo-revengers'
 import toriko from './series/toriko'
-import sds from './series/seven-deadly-sins'
-import reborn from './series/katekyo-hitman-reborn'
-import mix from './series/shounen-mix'
+import yuGiOh from './series/yu-gi-oh'
+import yuYuHakusho from './series/yu-yu-hakusho'
+import zatchBell from './series/zatch-bell'
 
 export const SERIES: SeriesDef[] = [
-  naruto, onepiece, bleach, dragonball, hxh, jjk, mha, demonslayer, blackclover, fma,
-  yyh, souleater, dgrayman, blueexorcist, fireforce, gintama, kenshin, toriko, sds, reborn,
-  mix,
+  akameGaKill, assassinationClassroom, attackOnTitan, blackClover, bleach, blueExorcist, blueLock, chainsawMan, dGrayMan, dandadan, deathNote, demonSlayer, drStone, dragonBall, dragonQuestDai, fairyTail, fireForce, fistOfTheNorthStar, foodWars, fullmetalAlchemist, gintama, haikyuu, hajimeNoIppo, hunterXHunter, inuyasha, jojosBizarreAdventure, jujutsuKaisen, kaijuNo8, katekyoHitmanReborn, kurokosBasketball, magi, mashle, mobPsycho100, myHeroAcademia, naruto, onePiece, promisedNeverland, rurouniKenshin, saintSeiya, sakamotoDays, sevenDeadlySins, shamanKing, shounenMix, slamDunk, soulEater, spyXFamily, tokyoRevengers, toriko, yuGiOh, yuYuHakusho, zatchBell,
 ]
 
 export interface BankPrompt {
   id: string
   series: string
   text: string
-  def: import('../lib/match').PromptDef
+  def: PromptDef
 }
 
 export const BANK: BankPrompt[] = SERIES.flatMap((s) =>

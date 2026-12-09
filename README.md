@@ -47,6 +47,8 @@ Each series lives in `worker/data/series/<name>.ts`. A prompt looks like this:
       ],
     }
 
+The 30 newer series (Attack on Titan through Mashle) use one broad prompt each, "Name a <Series> character", Krillion-style: any real character counts and the more obscure, the rarer the tier. The original 20 use narrower themed prompts.
+
 Tier 1 is the most obvious answer and tier 5 the deepest cut. Register new files in `worker/data/index.ts`,
 then run `npm run validate`. The tiers are first estimates and should be reviewed by someone who knows the series.
 
