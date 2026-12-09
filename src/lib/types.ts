@@ -12,4 +12,4 @@ export interface RoundResult {
   timedOut: boolean
 }
 
-export type Theme = 'hero' | 'villain'
+export type Theme = 'hero' | 'villain' | 'ink'

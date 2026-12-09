@@ -9,7 +9,7 @@ interface Props {
   onHome?: () => void
 }
 
-// Hero / Villain switcher + mute toggle, shown on every screen.
+// Hero / Villain / Ink (black & white) switcher + mute toggle, shown on every screen.
 export default function Controls({ theme, muted, onTheme, onMuted, onHome }: Props) {
   return (
     <div className="controls">
@@ -34,6 +34,14 @@ export default function Controls({ theme, muted, onTheme, onMuted, onHome }: Pro
           onClick={() => onTheme('villain')}
         >
           Villain
+        </button>
+        <button
+          type="button"
+          className={theme === 'ink' ? 'on' : ''}
+          aria-pressed={theme === 'ink'}
+          onClick={() => onTheme('ink')}
+        >
+          Ink
         </button>
       </div>
       <button

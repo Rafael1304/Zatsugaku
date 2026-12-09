@@ -16,25 +16,30 @@ const LEGEND: Tier[] = [1, 2, 3, 4, 5]
 export default function Landing({ day, streak, resuming, finished, onBegin, onViewResult }: Props) {
   return (
     <main className="screen landing">
-      <Logo />
-      <p className="tagline">
-        {PROMPTS_PER_DAY} prompts · {SECONDS_PER_PROMPT} seconds each.
-        <br />
-        The rarer your answer, the harder it hits.
-      </p>
+      <section className="panel p-title cut-br">
+        <Logo />
+      </section>
 
-      <div className="daily-chip">
-        <span className="chapter" aria-hidden="true">第{day}話</span>
-        <span>Daily #{day}</span>
-        {streak > 0 && <span className="streak">🔥 {streak} day streak</span>}
-      </div>
+      <section className="panel p-action cut-tl">
+        <p className="tagline">
+          {PROMPTS_PER_DAY} prompts · {SECONDS_PER_PROMPT} seconds each.
+          <br />
+          The rarer your answer, the harder it hits.
+        </p>
 
-      <div className="cta">
-        <span className="cta-burst" aria-hidden="true" />
-        <button type="button" className="btn-primary" onClick={finished ? onViewResult : onBegin}>
-          {finished ? "VIEW TODAY'S RESULT" : resuming ? 'RESUME BATTLE' : 'BEGIN BATTLE'}
-        </button>
-      </div>
+        <div className="daily-chip">
+          <span className="chapter" aria-hidden="true">第{day}話</span>
+          <span>Daily #{day}</span>
+          {streak > 0 && <span className="streak">🔥 {streak} day streak</span>}
+        </div>
+
+        <div className="cta">
+          <span className="cta-burst" aria-hidden="true" />
+          <button type="button" className="btn-primary" onClick={finished ? onViewResult : onBegin}>
+            {finished ? "VIEW TODAY'S RESULT" : resuming ? 'RESUME BATTLE' : 'BEGIN BATTLE'}
+          </button>
+        </div>
+      </section>
 
       <ul className="modes" aria-label="Game modes">
         <li className="mode on">
@@ -51,7 +56,7 @@ export default function Landing({ day, streak, resuming, finished, onBegin, onVi
         </li>
       </ul>
 
-      <section className="howto" aria-label="How to play">
+      <section className="howto cut-bl" aria-label="How to play">
         <h2>How it works</h2>
         <p>
           Every prompt has lots of right answers. Obvious ones barely scratch the enemy — deep cuts land

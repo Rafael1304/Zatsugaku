@@ -17,7 +17,8 @@ function set(key: string, value: string) {
 }
 
 export function loadTheme(): Theme {
-  return get('zatsugaku:theme') === 'villain' ? 'villain' : 'hero'
+  const t = get('zatsugaku:theme')
+  return t === 'villain' || t === 'ink' ? t : 'hero'
 }
 export function saveTheme(t: Theme) {
   set('zatsugaku:theme', t)

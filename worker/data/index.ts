@@ -1,9 +1,11 @@
 import type { SeriesDef, PromptDef } from '../lib/match'
 
-// Each series file default-exports a SeriesDef. Add new files here (or run the generator).
+// Each series file default-exports a SeriesDef. Add new files here.
 import akameGaKill from './series/akame-ga-kill'
+import animeCulture from './series/anime-culture'
 import assassinationClassroom from './series/assassination-classroom'
 import attackOnTitan from './series/attack-on-titan'
+import battleTechniques from './series/battle-techniques'
 import blackClover from './series/black-clover'
 import bleach from './series/bleach'
 import blueExorcist from './series/blue-exorcist'
@@ -15,6 +17,7 @@ import deathNote from './series/death-note'
 import demonSlayer from './series/demon-slayer'
 import drStone from './series/dr-stone'
 import dragonBall from './series/dragon-ball'
+import dragonBallLore from './series/dragon-ball-lore'
 import dragonQuestDai from './series/dragon-quest-dai'
 import fairyTail from './series/fairy-tail'
 import fireForce from './series/fire-force'
@@ -36,7 +39,9 @@ import mashle from './series/mashle'
 import mobPsycho100 from './series/mob-psycho-100'
 import myHeroAcademia from './series/my-hero-academia'
 import naruto from './series/naruto'
+import narutoLore from './series/naruto-lore'
 import onePiece from './series/one-piece'
+import onePieceLore from './series/one-piece-lore'
 import promisedNeverland from './series/promised-neverland'
 import rurouniKenshin from './series/rurouni-kenshin'
 import saintSeiya from './series/saint-seiya'
@@ -54,7 +59,7 @@ import yuYuHakusho from './series/yu-yu-hakusho'
 import zatchBell from './series/zatch-bell'
 
 export const SERIES: SeriesDef[] = [
-  akameGaKill, assassinationClassroom, attackOnTitan, blackClover, bleach, blueExorcist, blueLock, chainsawMan, dGrayMan, dandadan, deathNote, demonSlayer, drStone, dragonBall, dragonQuestDai, fairyTail, fireForce, fistOfTheNorthStar, foodWars, fullmetalAlchemist, gintama, haikyuu, hajimeNoIppo, hunterXHunter, inuyasha, jojosBizarreAdventure, jujutsuKaisen, kaijuNo8, katekyoHitmanReborn, kurokosBasketball, magi, mashle, mobPsycho100, myHeroAcademia, naruto, onePiece, promisedNeverland, rurouniKenshin, saintSeiya, sakamotoDays, sevenDeadlySins, shamanKing, shounenMix, slamDunk, soulEater, spyXFamily, tokyoRevengers, toriko, yuGiOh, yuYuHakusho, zatchBell,
+  akameGaKill, animeCulture, assassinationClassroom, attackOnTitan, battleTechniques, blackClover, bleach, blueExorcist, blueLock, chainsawMan, dGrayMan, dandadan, deathNote, demonSlayer, drStone, dragonBall, dragonBallLore, dragonQuestDai, fairyTail, fireForce, fistOfTheNorthStar, foodWars, fullmetalAlchemist, gintama, haikyuu, hajimeNoIppo, hunterXHunter, inuyasha, jojosBizarreAdventure, jujutsuKaisen, kaijuNo8, katekyoHitmanReborn, kurokosBasketball, magi, mashle, mobPsycho100, myHeroAcademia, naruto, narutoLore, onePiece, onePieceLore, promisedNeverland, rurouniKenshin, saintSeiya, sakamotoDays, sevenDeadlySins, shamanKing, shounenMix, slamDunk, soulEater, spyXFamily, tokyoRevengers, toriko, yuGiOh, yuYuHakusho, zatchBell,
 ]
 
 export interface BankPrompt {

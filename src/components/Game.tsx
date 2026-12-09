@@ -174,7 +174,7 @@ export default function Game({ daily, initialResults, initialStartedAt, onProgre
         })}
       </ol>
 
-      <section className="prompt-card" aria-live="polite">
+      <section className="prompt-card cut-br" aria-live="polite">
         <p className="prompt-meta">
           <span>
             Round {idx + 1} / {total}

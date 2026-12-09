@@ -56,13 +56,15 @@ export default function Results({ day, results, streak }: Props) {
   return (
     <main className="screen results">
       <Logo small />
-      <p className="eyebrow">Daily #{day} complete</p>
-      <div className="big-score">
-        <span className="big-num">{total}</span>
-        <span className="big-of">/ {MAX_SCORE}</span>
-      </div>
-      <p className="rank">{rank}</p>
-      {streak > 1 && <p className="streak">🔥 {streak} day streak</p>}
+      <section className="panel p-score cut-tr">
+        <p className="eyebrow">Daily #{day} complete</p>
+        <div className="big-score">
+          <span className="big-num">{total}</span>
+          <span className="big-of">/ {MAX_SCORE}</span>
+        </div>
+        <p className="rank">{rank}</p>
+        {streak > 1 && <p className="streak">🔥 {streak} day streak</p>}
+      </section>
 
       <ol className="breakdown">
         {results.map((r, i) => (
