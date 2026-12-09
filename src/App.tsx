@@ -20,6 +20,7 @@ export default function App() {
   const [results, setResults] = useState<RoundResult[]>([])
   const [startedAt, setStartedAt] = useState<number | undefined>(undefined)
   const [streak, setStreak] = useState(loadStreak().streak)
+  const [finished, setFinished] = useState(false)
 
   // Theme + mute are applied to the document / sound engine and persisted.
   useEffect(() => {
@@ -40,6 +41,7 @@ export default function App() {
       const saved = loadGame(d.day)
       if (saved?.done) {
         setResults(saved.results)
+        setFinished(true)
         setPhase('results')
       } else {
         setResults(saved?.results ?? [])
@@ -69,12 +71,28 @@ export default function App() {
       saveGame({ day: daily.day, results: r, done: true })
       setStreak(bumpStreak(daily.day))
       setResults(r)
+      setFinished(true)
       setPhase('results')
       const total = r.reduce((a, x) => a + x.points, 0)
       sfx.finish(total / MAX_SCORE)
     },
     [daily],
   )
+
+  // Back to the landing screen. A round in progress keeps its wall-clock timer, so leaving doesn't pause it.
+  const goHome = useCallback(() => {
+    if (!daily) return
+    const saved = loadGame(daily.day)
+    if (saved && !saved.done && saved.results.length >= daily.prompts.length) {
+      // Left during the last reveal: the daily is actually complete.
+      onFinish(saved.results)
+      setPhase('landing')
+      return
+    }
+    setResults(saved?.results ?? [])
+    setStartedAt(saved?.promptStartedAt)
+    setPhase('landing')
+  }, [daily, onFinish])
 
   let body
   if (phase === 'loading') {
@@ -91,11 +109,13 @@ export default function App() {
       <Landing
         day={daily.day}
         streak={streak}
-        resuming={results.length > 0}
+        resuming={results.length > 0 && !finished}
+        finished={finished}
         onBegin={() => {
           sfx.start()
           setPhase('playing')
         }}
+        onViewResult={() => setPhase('results')}
       />
     )
   } else if (phase === 'playing') {
@@ -123,6 +143,7 @@ export default function App() {
           sfx.click()
         }}
         onMuted={setMuted}
+        onHome={phase === 'playing' || phase === 'results' ? goHome : undefined}
       />
       {body}
     </div>

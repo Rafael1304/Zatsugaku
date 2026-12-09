@@ -5,12 +5,19 @@ interface Props {
   muted: boolean
   onTheme: (t: Theme) => void
   onMuted: (m: boolean) => void
+  /** When set, a Home button is shown on the left. */
+  onHome?: () => void
 }
 
 // Hero / Villain switcher + mute toggle, shown on every screen.
-export default function Controls({ theme, muted, onTheme, onMuted }: Props) {
+export default function Controls({ theme, muted, onTheme, onMuted, onHome }: Props) {
   return (
     <div className="controls">
+      {onHome && (
+        <button type="button" className="home-btn" onClick={onHome} aria-label="Back to home">
+          ← Home
+        </button>
+      )}
       <div className="theme-switch" role="group" aria-label="Theme">
         <button
           type="button"

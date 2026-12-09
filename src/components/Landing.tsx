@@ -5,12 +5,15 @@ interface Props {
   day: number
   streak: number
   resuming: boolean
+  /** Today's daily is already complete */
+  finished: boolean
   onBegin: () => void
+  onViewResult: () => void
 }
 
 const LEGEND: Tier[] = [1, 2, 3, 4, 5]
 
-export default function Landing({ day, streak, resuming, onBegin }: Props) {
+export default function Landing({ day, streak, resuming, finished, onBegin, onViewResult }: Props) {
   return (
     <main className="screen landing">
       <Logo />
@@ -25,9 +28,24 @@ export default function Landing({ day, streak, resuming, onBegin }: Props) {
         {streak > 0 && <span className="streak">🔥 {streak} day streak</span>}
       </div>
 
-      <button type="button" className="btn-primary" onClick={onBegin}>
-        {resuming ? 'RESUME BATTLE' : 'BEGIN BATTLE'}
+      <button type="button" className="btn-primary" onClick={finished ? onViewResult : onBegin}>
+        {finished ? "VIEW TODAY'S RESULT" : resuming ? 'RESUME BATTLE' : 'BEGIN BATTLE'}
       </button>
+
+      <ul className="modes" aria-label="Game modes">
+        <li className="mode on">
+          <b>Daily</b>
+          <span>{finished ? 'Done for today' : 'Play now'}</span>
+        </li>
+        <li className="mode soon" aria-disabled="true">
+          <b>Unlimited</b>
+          <span>Soon</span>
+        </li>
+        <li className="mode soon" aria-disabled="true">
+          <b>Versus</b>
+          <span>Soon</span>
+        </li>
+      </ul>
 
       <section className="howto" aria-label="How to play">
         <h2>How it works</h2>

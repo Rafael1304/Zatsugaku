@@ -144,6 +144,19 @@ button:focus-visible, input:focus-visible, [role='button']:focus-visible {
   outline-offset: 2px;
 }
 
+.home-btn {
+  margin-right: auto;
+  background: var(--panel);
+  border: 2px solid var(--panel-line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--font-impact);
+  letter-spacing: 0.08em;
+  font-size: 15px;
+  cursor: pointer;
+}
+.home-btn:hover { background: var(--accent); color: #fff; }
+
 /* ───────── Layout ───────── */
 .screen {
   position: relative;
@@ -215,6 +228,19 @@ button:focus-visible, input:focus-visible, [role='button']:focus-visible {
 .btn-primary:active { transform: skewX(-6deg) translateY(4px); box-shadow: 0 2px 0 var(--shadow); }
 .btn-strike { padding: 0 20px; font-size: 18px; min-height: 52px; }
 .btn-strike:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--shadow); }
+
+.modes { list-style: none; padding: 0; margin: 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mode {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 10px 6px; border-radius: 10px;
+  background: var(--panel); border: 2px solid var(--panel-line);
+  font-family: var(--font-impact); letter-spacing: 0.08em;
+}
+.mode b { font-size: 18px; font-weight: 400; }
+.mode span { font-size: 13px; color: var(--ink-dim); }
+.mode.on { border-color: var(--accent-2); box-shadow: 3px 3px 0 var(--shadow); }
+.mode.on span { color: var(--accent-2); }
+.mode.soon { opacity: 0.55; border-style: dashed; }
 
 .howto {
   width: 100%;
